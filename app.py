@@ -9,7 +9,7 @@ import mysql.connector
 from mysql.connector import Error
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "rapimoto-dev-key-change-me")
+app.secret_key = "rapimoto-smart-2026-clave-segura"
 
 # ==============================
 # CONFIGURACION DE MYSQL
