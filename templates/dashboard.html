@@ -1,0 +1,383 @@
+ <!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | RapiMoto Smart</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="/">
+🏍 RapiMoto Smart
+</a>
+
+<a href="/" class="btn btn-warning">
+Cerrar Sesión
+</a>
+
+</div>
+
+</nav>
+
+<!-- CONTENIDO -->
+
+<div class="container mt-4">
+
+<h2 class="fw-bold">
+
+📡 Centro de Monitoreo
+
+</h2>
+
+<p class="text-secondary">
+
+Sistema de seguimiento de motocicletas en tiempo real.
+
+</p>
+
+<!-- TARJETAS -->
+
+<div class="row mt-4">
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-primary">25</h1>
+
+<h5>Motos Activas</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-success">128</h1>
+
+<h5>Viajes Hoy</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-warning">18</h1>
+
+<h5>Conductores</h5>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h1 class="text-danger">5</h1>
+
+<h5>Zonas Activas</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAPA -->
+
+<div class="row mt-4">
+
+<div class="col-lg-8">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+🗺 Mapa en Tiempo Real
+
+</div>
+
+<div class="card-body text-center">
+
+<div id="mapa" style="height:500px; width:100%; border-radius:20px;"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PANEL DERECHO -->
+
+<div class="col-lg-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+🏍 Moto #24
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+<b>Conductor:</b>
+
+Carlos Mosquera
+
+</p>
+
+<p>
+
+<p>Estado: <span id="estado" class="text-success">En ruta</span></p>
+
+<p>Velocidad: <span id="velocidad">42</span> km/h</p>
+
+<p>GPS: <span class="text-success">Activo</span></p>
+
+<p>Última actualización:
+<span id="hora"></span>
+</p>
+
+<p>
+
+<b>Destino:</b>
+
+Centro de Quibdó
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-dark text-white">
+
+📊 Actividad
+
+</div>
+
+<div class="card-body">
+
+<ul>
+
+<li>✔ Viaje iniciado</li>
+
+<li>✔ GPS conectado</li>
+
+<li>✔ Ruta segura</li>
+
+<li>✔ Geocerca activa</li>
+
+<li>✔ Señal estable</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="card shadow mt-4">
+
+<div class="card-header bg-dark text-white">
+
+Últimos Viajes
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Moto</th>
+
+<th>Conductor</th>
+
+<th>Destino</th>
+
+<th>Estado</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>24</td>
+
+<td>Carlos</td>
+
+<td>Centro</td>
+
+<td>
+
+<span class="badge bg-success">
+
+En Ruta
+
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>12</td>
+
+<td>Andrés</td>
+
+<td>Universidad</td>
+
+<td>
+
+<span class="badge bg-warning">
+
+Esperando
+
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>31</td>
+
+<td>Luis</td>
+
+<td>Hospital</td>
+
+<td>
+
+<span class="badge bg-primary">
+
+Disponible
+
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+var mapa = L.map('mapa').setView([5.6947,-76.6611],14);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'© OpenStreetMap'
+}).addTo(mapa);
+
+// Ruta por donde se moverá la moto
+var ruta = [
+    [5.6947,-76.6611],
+    [5.6955,-76.6600],
+    [5.6968,-76.6588],
+    [5.6978,-76.6575],
+    [5.6988,-76.6562],
+    [5.6998,-76.6550],
+    [5.7005,-76.6538],
+    [5.7015,-76.6525]
+];
+
+var indice = 0;
+
+var moto = L.marker(ruta[0]).addTo(mapa);
+
+moto.bindPopup("<b>🏍 Moto 24</b><br>Estado: En Ruta").openPopup();
+setInterval(function(){
+
+    indice++;
+
+    if(indice >= ruta.length){
+        indice = 0;
+    }
+
+    moto.setLatLng(ruta[indice]);
+
+},1500);
+setInterval(function(){
+
+    document.getElementById("velocidad").innerHTML =
+    Math.floor(Math.random()*30)+35;
+
+    var estados=["En ruta","Entregando pedido","Esperando"];
+
+    document.getElementById("estado").innerHTML =
+    estados[Math.floor(Math.random()*3)];
+
+    document.getElementById("hora").innerHTML =
+    new Date().toLocaleTimeString();
+
+},2000);
+
+</script>
+</body>
+
+</html>

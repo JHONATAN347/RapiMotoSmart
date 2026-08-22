@@ -1,0 +1,984 @@
+ /* ===========================
+   RAPIMOTO SMART
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f6fa;
+    color:#222;
+}
+
+/*================ NAVBAR ================*/
+
+.navbar{
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(8px);
+    transition:.4s;
+}
+
+.navbar-brand{
+    font-weight:700;
+    font-size:28px;
+}
+
+.nav-link{
+    color:#fff !important;
+    margin-left:15px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#ffc107 !important;
+}
+
+.btn-warning{
+    border-radius:50px;
+    font-weight:600;
+    padding:10px 25px;
+}
+
+/*================ HERO ================*/
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(135deg, rgba(0,0,0,.75), rgba(13,71,161,.65)),
+    url("../img/hero.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+}
+
+
+.hero h1{
+
+    font-size:60px;
+
+    font-weight:700;
+
+}
+
+.hero p{
+
+    font-size:20px;
+
+    margin-top:20px;
+
+    color:#ddd;
+
+}
+
+/*================ BOTONES ================*/
+
+.btn-principal{
+    background:#ffc107;
+    color:#000;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+    box-shadow:0 10px 30px rgba(255,193,7,.4);
+}
+
+.btn-principal:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 40px rgba(255,193,7,.5);
+}
+
+.btn-secundario{
+
+    border:2px solid white;
+
+    color:white;
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    transition:.3s;
+
+}
+
+.btn-secundario:hover{
+
+    background:white;
+
+    color:black;
+
+}
+
+/*================ TARJETAS ================*/
+
+.card{
+
+    border:none;
+
+    border-radius:20px;
+
+    transition:.4s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+/*================ ICONOS ================*/
+
+.icono{
+
+    font-size:55px;
+
+    color:#ffc107;
+
+    margin-bottom:15px;
+
+}
+
+/*================ SECCIONES ================*/
+
+section{
+
+    padding:90px 0;
+
+}
+
+.titulo{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+}
+
+/*================ FOOTER ================*/
+
+footer{
+
+    background:#111;
+
+    color:white;
+
+    padding:50px 0;
+
+}
+
+footer a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+footer a:hover{
+
+    color:#ffc107;
+
+}
+
+/*================ RESPONSIVE ================*/
+
+@media(max-width:768px){
+
+.hero{
+
+text-align:center;
+
+padding-top:100px;
+
+}
+
+.hero h1{
+
+font-size:40px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+.titulo{
+
+font-size:32px;
+
+}
+
+}
+.moto-hero{
+    max-width:650px;
+    animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+/*================ LOGIN =================*/
+
+.login-page{
+
+background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+url("../img/hero.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+}
+
+.login-card{
+
+border:none;
+
+border-radius:20px;
+
+backdrop-filter:blur(10px);
+
+background:rgba(255,255,255,.95);
+
+}
+/* ================= LOGIN ================= */
+
+.login-page{
+    min-height:100vh;
+    background:linear-gradient(rgba(10,25,47,.75),rgba(10,25,47,.75)),
+               url("../img/hero.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+}
+
+.login-card{
+    border:none;
+    border-radius:25px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(15px);
+    overflow:hidden;
+}
+
+.login-card h2{
+    color:#0d6efd;
+    font-weight:bold;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+}
+
+.btn-warning{
+    border-radius:12px;
+    font-weight:bold;
+    padding:12px;
+    transition:.3s;
+}
+
+.btn-warning:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(255,193,7,.4);
+}
+
+.login-card a{
+    text-decoration:none;
+    font-weight:600;
+}
+
+.login-card a:hover{
+    color:#0d6efd;
+}
+/* ===========================
+   VARIABLES
+=========================== */
+
+:root{
+
+--amarillo:#FFC107;
+--negro:#1B1B1B;
+--gris:#F4F4F4;
+--azul:#0D6EFD;
+--verde:#28A745;
+--rojo:#DC3545;
+
+}
+
+/* ===========================
+GENERAL
+=========================== */
+
+body{
+
+font-family:'Segoe UI',sans-serif;
+background:#f8f9fa;
+scroll-behavior:smooth;
+
+}
+
+section{
+
+padding:90px 0;
+
+}
+
+.titulo{
+
+font-size:38px;
+font-weight:bold;
+text-align:center;
+margin-bottom:60px;
+
+}
+
+/* ===========================
+NAVBAR
+=========================== */
+
+.navbar{
+
+background:#111 !important;
+
+padding:15px 0;
+
+transition:.4s;
+
+}
+
+.navbar-brand{
+
+font-size:28px;
+font-weight:bold;
+
+}
+
+.nav-link{
+
+color:white !important;
+
+margin-left:15px;
+
+font-weight:500;
+
+}
+
+.nav-link:hover{
+
+color:var(--amarillo)!important;
+
+}
+
+/* ===========================
+HERO
+=========================== */
+
+.hero{
+
+background:linear-gradient(135deg,#0d1117,#1f2937);
+
+color:white;
+
+min-height:100vh;
+
+display:flex;
+
+align-items:center;
+
+}
+
+.hero h1{
+
+font-size:58px;
+
+font-weight:700;
+
+line-height:1.2;
+
+}
+
+.hero p{
+
+font-size:22px;
+
+opacity:.9;
+
+margin-top:25px;
+
+}
+
+.moto-hero{
+
+width:90%;
+
+animation:flotar 4s infinite ease-in-out;
+
+}
+
+/* ===========================
+BOTONES
+=========================== */
+
+.btn-principal{
+
+background:var(--amarillo);
+
+color:black;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+font-weight:bold;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+.btn-principal:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+.btn-secundario{
+
+border:2px solid white;
+
+color:white;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+text-decoration:none;
+
+}
+
+.btn-secundario:hover{
+
+background:white;
+
+color:black;
+
+}
+/*============================
+      TARJETAS
+============================*/
+
+.card{
+
+border:none;
+
+border-radius:20px;
+
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+.icono{
+
+font-size:55px;
+
+color:#FFC107;
+
+margin-bottom:20px;
+
+}
+
+/*============================
+      FORMULARIOS
+============================*/
+
+.form-control{
+
+border-radius:12px;
+
+padding:14px;
+
+border:1px solid #ddd;
+
+}
+
+.form-control:focus{
+
+border-color:#FFC107;
+
+box-shadow:0 0 10px rgba(255,193,7,.35);
+
+}
+
+/*============================
+      LOGIN
+============================*/
+
+.login-page{
+
+background:linear-gradient(135deg,#0f172a,#1e293b);
+
+min-height:100vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+.login-card{
+
+border-radius:25px;
+
+border:none;
+
+backdrop-filter:blur(12px);
+
+}
+
+/*============================
+      FOOTER
+============================*/
+
+footer{
+
+background:#111;
+
+color:white;
+
+}
+
+footer a{
+
+transition:.3s;
+
+}
+
+footer a:hover{
+
+color:#FFC107 !important;
+
+}
+
+/*============================
+      MAPA
+============================*/
+
+#mapa{
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 15px 35px rgba(0,0,0,.20);
+
+}
+
+/*============================
+      ANIMACIONES
+============================*/
+
+@keyframes flotar{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+.fade-up{
+
+animation:subir .8s ease;
+
+}
+
+@keyframes subir{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/*============================
+      RESPONSIVE
+============================*/
+
+@media(max-width:992px){
+
+.hero{
+
+text-align:center;
+
+padding-top:120px;
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+.hero p{
+
+font-size:19px;
+
+}
+
+.moto-hero{
+
+margin-top:40px;
+
+width:75%;
+
+}
+
+.titulo{
+
+font-size:30px;
+
+}
+
+}
+/* ===== Responsive final RapiMoto Smart ===== */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, video, iframe { max-width: 100%; height: auto; }
+.card { border-radius: 16px; }
+.auth-card { width: 100%; max-width: 520px; }
+.table-responsive { -webkit-overflow-scrolling: touch; }
+@media (max-width: 767.98px) {
+  .container { padding-left: 14px; padding-right: 14px; }
+  .navbar .container { gap: 10px; }
+  .navbar-brand { font-size: 1rem; }
+  .navbar .btn { margin-top: 4px; }
+  .card-body { padding: 1.1rem !important; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.45rem; }
+  .btn-lg { width: 100%; }
+  #mapa { height: 62vh !important; min-height: 360px; }
+}
+/* ==========================================
+   RESPONSIVE - RAPIMOTO SMART
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Navbar */
+    .navbar .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    /* Títulos */
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+    }
+
+    /* Tarjetas */
+    .card {
+        margin-bottom: 20px;
+    }
+
+    .card-body {
+        padding: 25px 20px !important;
+    }
+
+    /* Botones */
+    .btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    /* Formularios */
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* Tablas */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+}
+
+/* Celulares pequeños */
+@media (max-width: 480px) {
+
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .card-body {
+        padding: 20px 15px !important;
+    }
+
+    .btn-lg {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+}
+/* ==========================================
+   RESPONSIVE RAPIMOTO SMART
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* TABLETS Y CELULARES */
+@media (max-width: 768px) {
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* NAVBAR */
+    .navbar .container {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 1.15rem;
+    }
+
+    /* TITULOS */
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+    }
+
+    /* TARJETAS */
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .card-body {
+        padding: 25px 20px !important;
+    }
+
+    /* COLUMNAS BOOTSTRAP */
+    .row > [class*="col-"] {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    /* BOTONES */
+    .btn {
+        max-width: 100%;
+    }
+
+    /* FORMULARIOS */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        font-size: 16px !important;
+    }
+
+    /* TABLAS */
+    .table-responsive {
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    /* DASHBOARDS */
+    .dashboard-card {
+        width: 100%;
+    }
+
+    /* MAPA */
+    #map {
+        width: 100% !important;
+        height: 450px !important;
+    }
+
+}
+
+
+/* CELULARES PEQUEÑOS */
+@media (max-width: 480px) {
+
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    .card-body {
+        padding: 20px 15px !important;
+    }
+
+    .btn {
+        font-size: 0.95rem;
+    }
+
+    .btn-lg {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+    #map {
+        height: 350px !important;
+    }
+
+}
