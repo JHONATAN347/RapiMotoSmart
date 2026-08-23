@@ -15,16 +15,26 @@ app.secret_key = "rapimoto-smart-2026-clave-segura"
 # CONFIGURACION DE MYSQL
 # ==============================
 DB_CONFIG = {
-    "host": os.getenv("DB_HOST", "localhost"),
-    "port": int(os.getenv("DB_PORT", "3306")),
-    "user": os.getenv("DB_USER", "root"),
+    "host": os.getenv("DB_HOST"),
+    "port": int(os.getenv("DB_PORT", "4000")),
+    "user": os.getenv("DB_USER"),
     "password": os.getenv("DB_PASSWORD", ""),
-    "database": os.getenv("DB_NAME", "rapimoto"),
+    "database": os.getenv("DB_NAME"),
 }
 
 
 def get_db():
-    return mysql.connector.connect(**DB_CONFIG)
+    return mysql.connector.connect(
+        host=DB_CONFIG["host"],
+        port=DB_CONFIG["port"],
+        user=DB_CONFIG["user"],
+        password=DB_CONFIG["password"],
+        database=DB_CONFIG["database"],
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        autocommit=True,
+        use_pure=True
+    )
 
 
 # ==============================
